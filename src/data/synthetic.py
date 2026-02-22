@@ -154,10 +154,9 @@ def generate_synthetic_dataset(
     train_files = train_good + train_defect
     test_files = test_good + test_defect
 
-    # Save split files
-    splits_dir = out.parent / "splits" if "raw" in str(out) else out / "splits"
-    # Default to data/splits if output_dir is data/raw
-    if str(out).replace("\\", "/").endswith("data/raw"):
+    # Save split files as siblings to output_dir
+    # e.g., data/raw -> data/splits, or tmpdir/raw -> tmpdir/splits
+    if out.name == "raw":
         splits_dir = out.parent / "splits"
     else:
         splits_dir = out / "splits"

@@ -6,7 +6,8 @@ from typing import List, Optional
 
 import numpy as np
 import matplotlib
-matplotlib.use("Agg")
+if matplotlib.get_backend() == "agg" or not os.environ.get("DISPLAY"):
+    matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
