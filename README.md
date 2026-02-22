@@ -8,14 +8,26 @@ Deep learning anomaly detection for tufted carpet inspection. Compares three met
 | **Reverse Distillation** | Teacher-student feature reconstruction | Gradient-based (100 epochs) |
 | **PatchCore** | Memory bank of normal patch features | Single forward pass |
 
+## Prerequisites
+
+- **Python 3.10 - 3.13** (3.14+ may have dependency compatibility issues with `faiss-cpu` or `anomalib`)
+- **GPU optional** — all methods work on CPU (RD training is ~15s/epoch on CPU)
+- All commands must be run **from the repository root** (`config.yaml` uses relative paths)
+
 ## Quick Start
 
 ```bash
+git clone <repo-url>
+cd carpet-defect-detection
+
 # Install dependencies
 pip install -r requirements.txt
 
-# Run everything: synthetic data → all methods → comparison report
-python experiments/quick_start.py --synthetic --epochs 5
+# Verify installation (fast, ~20s, no GPU or data needed)
+pytest tests/ -v -m "not slow"
+
+# Run everything: synthetic data → all methods → comparison report (~3 min on CPU)
+python experiments/quick_start.py --synthetic --epochs 2
 
 # View the report
 cat results/reports/phase1_evaluation.md
@@ -95,6 +107,16 @@ results/            # Metrics JSON, visualizations, reports, model checkpoints
 tests/              # Unit and integration tests
 notebooks/          # Jupyter notebooks for exploration
 ```
+
+## Troubleshooting
+
+| Problem | Solution |
+|---------|----------|
+| `pip install` fails for `faiss-cpu` | Use Python 3.10-3.13, or remove `faiss-cpu` from requirements.txt (only needed for custom PatchCore, not the anomalib version) |
+| `pip install` fails for `anomalib` | Ensure `torch` is installed first: `pip install torch torchvision && pip install -r requirements.txt` |
+| `FileNotFoundError: config.yaml` | Run all commands from the repository root directory |
+| `OSError: [WinError 1314]` symlink error | Already handled — the codebase patches anomalib's symlink usage on Windows |
+| RD training is slow | Use `--epochs 2` for smoke testing; full training (100 epochs) benefits from a GPU |
 
 ## Success Metrics
 
