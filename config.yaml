@@ -40,6 +40,12 @@ patchcore:
   coreset_sampling_ratio: 0.1
   num_neighbors: 9
 
+backbone:
+  # Path to local backbone weights file (.safetensors or .pth).
+  # When set, weights load from this file instead of downloading.
+  # When null/empty, weights download from HuggingFace (requires internet).
+  weights_path: null
+
 hardware:
   device: "auto"  # auto-detects CUDA
 

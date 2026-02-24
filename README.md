@@ -62,12 +62,32 @@ python experiments/run_patchcore.py --config config.yaml
 python experiments/compare_all.py --config config.yaml
 ```
 
+## Offline / Air-Gapped Setup
+
+The RD and PatchCore methods use a WideResNet50 backbone (~276 MB) that is normally downloaded from HuggingFace on first run. For machines without internet access:
+
+**1. Export weights** (on a machine with internet):
+```bash
+python experiments/export_backbone_weights.py --output weights/wide_resnet50_2.pth
+```
+
+**2. Copy** the `weights/` directory to the target machine.
+
+**3. Set the path** in `config.yaml`:
+```yaml
+backbone:
+  weights_path: "weights/wide_resnet50_2.pth"
+```
+
+When `weights_path` is set, no internet access is needed. When it is `null` (the default), weights are downloaded automatically.
+
 ## Configuration
 
 All parameters are in `config.yaml`:
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
+| `backbone.weights_path` | null | Path to local backbone weights (null = download) |
 | `data.patch_size` | 512 | Image size for Gabor processing |
 | `data.image_size` | 256 | Image size for anomalib methods |
 | `gabor.orientations` | [0, 45, 90, 135] | Filter orientations in degrees |

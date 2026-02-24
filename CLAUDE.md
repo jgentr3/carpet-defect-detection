@@ -55,6 +55,7 @@ All methods are configured via `config.yaml`. Key parameters:
 - **PatchCore coreset**: 10% subsampling, k=9 neighbors
 - **RD training**: 100 epochs, lr=0.001, batch=8, cosine similarity loss
 - **Hardware**: defaults to `cuda`, falls back to `cpu`
+- **Backbone weights**: Set `backbone.weights_path` in `config.yaml` to load from a local file (for offline/air-gapped use). When `null`, weights download from HuggingFace. Export with `python experiments/export_backbone_weights.py`
 
 ## Method Architecture Details
 
